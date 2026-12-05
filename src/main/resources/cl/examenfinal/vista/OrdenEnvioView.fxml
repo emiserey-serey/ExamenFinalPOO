@@ -41,7 +41,7 @@
         <Button fx:id="btnGuardar" text="Guardar"/>
         <Button fx:id="btnActualizar" text="Actualizar"/>
         <Button fx:id="btnEliminar" text="Eliminar"/>
-        <Button fx:id="btnLimpiar" text="Limpiar"/>
+        <Button fx:id="btnLimpiar" text="Limpiar" onAction="#limpiar"/>
     </HBox>
 
     <TableView fx:id="tablaOrdenes" prefHeight="300">
