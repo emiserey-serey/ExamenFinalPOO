@@ -5,12 +5,12 @@
 <?import javafx.scene.layout.*?>
 
 <VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="cl.examenfinal.controlador.OrdenEnvioController">
+      fx:controller="cl.examenfinal.controlador.OrdenEnvioController" stylesheets="@bicilog.css">
     <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
 
-    <Label text="BiciLog - Órdenes de envío"/>
+    <Label text="BiciLog - Órdenes de envío" styleClass="titulo"/>
 
-    <GridPane hgap="10" vgap="8">
+    <GridPane hgap="10" vgap="8" styleClass="panel">
         <Label text="Código:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
         <TextField fx:id="txtCodigo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
         <Label text="Descripción:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
@@ -40,7 +40,7 @@
     <HBox spacing="10">
         <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar"/>
         <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizar"/>
-        <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar"/>
+        <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar" styleClass="boton-eliminar"/>
         <Button fx:id="btnLimpiar" text="Limpiar" onAction="#limpiar"/>
     </HBox>
 
