@@ -102,10 +102,15 @@ public class OrdenEnvioController {
                 || codRemitente.isEmpty() || estado == null || tipo == null) {
             throw new IllegalArgumentException("Complete todos los campos obligatorios.");
         }
-
+        if (codigo.length() != 8 || !codigo.startsWith("ENV-")) {
+            throw new IllegalArgumentException("El código debe tener formato ENV-0000.");
+        }
+        if (codRemitente.length() != 8 || !codRemitente.startsWith("ENT-")) {
+            throw new IllegalArgumentException("El remitente debe tener formato ENT-0000.");
+        }
         int cantidad = Integer.parseInt(textoCantidad);
-        if (cantidad <= 0) {
-            throw new IllegalArgumentException("La cantidad debe ser mayor que 0.");
+        if (cantidad < 1 || cantidad > 100) {
+            throw new IllegalArgumentException("La cantidad debe estar entre 1 y 100.");
         }
 
         Remitente remitente = new Remitente(codRemitente, "", "");
@@ -117,8 +122,8 @@ public class OrdenEnvioController {
                 throw new IllegalArgumentException("Ingrese kilómetros y prioridad.");
             }
             int kilometros = Integer.parseInt(textoKm);
-            if (kilometros <= 0) {
-                throw new IllegalArgumentException("Los kilómetros deben ser mayores que 0.");
+            if (kilometros < 1 || kilometros > 500) {
+                throw new IllegalArgumentException("Los kilómetros deben estar entre 1 y 500.");
             }
             return new EnvioDocumentos(codigo, descripcion, cantidad, estado, remitente,
                     kilometros, prioridad);

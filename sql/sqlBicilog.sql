@@ -1,4 +1,4 @@
--- BiciLog - Script de creaciÃ³n de la base de datos
+-- BiciLog - Script de creación de la base de datos
 DROP SCHEMA IF EXISTS bicilog;
 CREATE SCHEMA bicilog DEFAULT CHARACTER SET utf8mb4;
 USE bicilog;
