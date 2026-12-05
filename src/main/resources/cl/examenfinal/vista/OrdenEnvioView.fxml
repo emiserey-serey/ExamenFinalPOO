@@ -39,8 +39,8 @@
 
     <HBox spacing="10">
         <Button fx:id="btnGuardar" text="Guardar" onAction="#guardar"/>
-        <Button fx:id="btnActualizar" text="Actualizar"/>
-        <Button fx:id="btnEliminar" text="Eliminar"/>
+        <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizar"/>
+        <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminar"/>
         <Button fx:id="btnLimpiar" text="Limpiar" onAction="#limpiar"/>
     </HBox>
 

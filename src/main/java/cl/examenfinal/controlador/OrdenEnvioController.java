@@ -150,6 +150,56 @@ public class OrdenEnvioController {
             mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
         }
     }
+    @FXML
+    private void actualizar() {
+        OrdenEnvio seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Seleccione una orden de la tabla.");
+            return;
+        }
+        try {
+            OrdenEnvio orden = leerFormulario();
+            if (!orden.getCodigo().equals(seleccionada.getCodigo())) {
+                throw new IllegalArgumentException("No se puede cambiar el código de la orden.");
+            }
+            if (!orden.getTipo().equals(seleccionada.getTipo())) {
+                throw new IllegalArgumentException("No se puede cambiar el tipo de la orden.");
+            }
+            dao.actualizar(orden);
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Orden actualizada correctamente.");
+            cargarTabla();
+            limpiar();
+        } catch (NumberFormatException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Cantidad y kilómetros deben ser números.");
+        } catch (IllegalArgumentException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
+        }
+    }
+
+    @FXML
+    private void eliminar() {
+        OrdenEnvio seleccionada = tablaOrdenes.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Seleccione una orden de la tabla.");
+            return;
+        }
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Eliminar la orden " + seleccionada.getCodigo() + "?");
+        if (confirmacion.showAndWait().get() == ButtonType.OK) {
+            try {
+                dao.eliminar(seleccionada.getCodigo());
+                mostrarAlerta(Alert.AlertType.INFORMATION, "Orden eliminada correctamente.");
+                cargarTabla();
+                limpiar();
+            } catch (PersistenciaException e) {
+                mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
+            }
+        }
+    }
+
     private void mostrarAlerta(Alert.AlertType tipo, String mensaje) {
         Alert alerta = new Alert(tipo);
         alerta.setHeaderText(null);
