@@ -4,7 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml">
+<VBox spacing="10" xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.examenfinal.controlador.OrdenEnvioController">
     <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
 
     <Label text="BiciLog - Órdenes de envío"/>
