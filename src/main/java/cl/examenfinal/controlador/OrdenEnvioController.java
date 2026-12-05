@@ -1,4 +1,5 @@
 package cl.examenfinal.controlador;
+import cl.examenfinal.modelo.Remitente;
 import cl.examenfinal.modelo.EnvioDocumentos;
 import cl.examenfinal.modelo.EnvioPaquete;
 import cl.examenfinal.dao.OrdenEnvioDAO;
@@ -89,6 +90,65 @@ public class OrdenEnvioController {
         cbTamano.setValue(null);
         cbProteccion.setValue(null);
         tablaOrdenes.getSelectionModel().clearSelection();
+    }
+    private OrdenEnvio leerFormulario() {
+        String codigo = txtCodigo.getText().trim();
+        String descripcion = txtDescripcion.getText().trim();
+        String textoCantidad = txtCantidad.getText().trim();
+        String codRemitente = txtRemitente.getText().trim();
+        String estado = cbEstado.getValue();
+        String tipo = cbTipo.getValue();
+
+        if (codigo.isEmpty() || descripcion.isEmpty() || textoCantidad.isEmpty()
+                || codRemitente.isEmpty() || estado == null || tipo == null) {
+            throw new IllegalArgumentException("Complete todos los campos obligatorios.");
+        }
+
+        int cantidad = Integer.parseInt(textoCantidad);
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor que 0.");
+        }
+
+        Remitente remitente = new Remitente(codRemitente, "", "");
+
+        if (tipo.equals("DOCUMENTO")) {
+            String textoKm = txtKilometros.getText().trim();
+            String prioridad = cbPrioridad.getValue();
+            if (textoKm.isEmpty() || prioridad == null) {
+                throw new IllegalArgumentException("Ingrese kilómetros y prioridad.");
+            }
+            int kilometros = Integer.parseInt(textoKm);
+            if (kilometros <= 0) {
+                throw new IllegalArgumentException("Los kilómetros deben ser mayores que 0.");
+            }
+            return new EnvioDocumentos(codigo, descripcion, cantidad, estado, remitente,
+                    kilometros, prioridad);
+        } else {
+            String tamano = cbTamano.getValue();
+            String proteccion = cbProteccion.getValue();
+            if (tamano == null || proteccion == null) {
+                throw new IllegalArgumentException("Seleccione tamaño y protección.");
+            }
+            return new EnvioPaquete(codigo, descripcion, cantidad, estado, remitente,
+                    tamano, proteccion);
+        }
+    }
+
+    @FXML
+    private void guardar() {
+        try {
+            OrdenEnvio orden = leerFormulario();
+            dao.guardar(orden);
+            mostrarAlerta(Alert.AlertType.INFORMATION, "Orden guardada correctamente.");
+            cargarTabla();
+            limpiar();
+        } catch (NumberFormatException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, "Cantidad y kilómetros deben ser números.");
+        } catch (IllegalArgumentException e) {
+            mostrarAlerta(Alert.AlertType.WARNING, e.getMessage());
+        } catch (PersistenciaException e) {
+            mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
+        }
     }
     private void mostrarAlerta(Alert.AlertType tipo, String mensaje) {
         Alert alerta = new Alert(tipo);
