@@ -1,9 +1,8 @@
 package cl.examenfinal.controlador;
+import cl.examenfinal.repositorio.OrdenEnvioRepository;
 import cl.examenfinal.modelo.Remitente;
 import cl.examenfinal.modelo.EnvioDocumentos;
 import cl.examenfinal.modelo.EnvioPaquete;
-import cl.examenfinal.dao.OrdenEnvioDAO;
-import cl.examenfinal.dao.OrdenEnvioMySQLDAO;
 import cl.examenfinal.excepciones.PersistenciaException;
 import cl.examenfinal.modelo.OrdenEnvio;
 import javafx.beans.property.SimpleStringProperty;
@@ -19,7 +18,7 @@ public class OrdenEnvioController {
     @FXML private TableColumn<OrdenEnvio, String> colCodigo, colTipo, colDescripcion,
             colCantidad, colEstado, colRemitente, colDetalle, colValor;
 
-    private OrdenEnvioDAO dao = new OrdenEnvioMySQLDAO();
+    private OrdenEnvioRepository repositorio = new OrdenEnvioRepository();
 
     @FXML
     public void initialize() {
@@ -49,7 +48,7 @@ public class OrdenEnvioController {
 
     private void cargarTabla() {
         try {
-            tablaOrdenes.setItems(FXCollections.observableArrayList(dao.listar()));
+            tablaOrdenes.setItems(FXCollections.observableArrayList(repositorio.listar()));
         } catch (PersistenciaException e) {
             mostrarAlerta(Alert.AlertType.ERROR, e.getMessage());
         }
@@ -138,7 +137,7 @@ public class OrdenEnvioController {
     private void guardar() {
         try {
             OrdenEnvio orden = leerFormulario();
-            dao.guardar(orden);
+            repositorio.guardar(orden);
             mostrarAlerta(Alert.AlertType.INFORMATION, "Orden guardada correctamente.");
             cargarTabla();
             limpiar();
@@ -165,7 +164,7 @@ public class OrdenEnvioController {
             if (!orden.getTipo().equals(seleccionada.getTipo())) {
                 throw new IllegalArgumentException("No se puede cambiar el tipo de la orden.");
             }
-            dao.actualizar(orden);
+            repositorio.actualizar(orden);
             mostrarAlerta(Alert.AlertType.INFORMATION, "Orden actualizada correctamente.");
             cargarTabla();
             limpiar();
@@ -190,7 +189,7 @@ public class OrdenEnvioController {
         confirmacion.setContentText("¿Eliminar la orden " + seleccionada.getCodigo() + "?");
         if (confirmacion.showAndWait().get() == ButtonType.OK) {
             try {
-                dao.eliminar(seleccionada.getCodigo());
+                repositorio.eliminar(seleccionada.getCodigo());
                 mostrarAlerta(Alert.AlertType.INFORMATION, "Orden eliminada correctamente.");
                 cargarTabla();
                 limpiar();
